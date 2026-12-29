@@ -3,12 +3,14 @@
 This project aims to develop a machine learning model for predicting solar panel output using historical data and global irradiance. The model is trained using simulated PVGIS (Photovoltaic Geographical Information System) data and optimized with various regressors and ensemble methods from SciKit-Learn and SciKit-Optimize. The best model, GradientBoostingRegressor, is then used to predict PV output for future data.
 
 ## Steps
+```mermaid
 flowchart LR
     A["Data Preparation"] --> B["Model Creation"]
     B --> C["Model Optimization"]
     C --> D["Model Evaluation"]
     D --> E["Prediction"]
     E --> F["Results"]
+```
 
 1. **Data Preparation:** Simulate hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`).
 2. **Model Creation:** Create multiple regressor models (LinearSVR, SGDRegressor, Ridge, etc.) and ensemble models (VotingRegressor, StackingRegressor) using SciKit-Learn and SciKit-Optimize (`optimize_model.py`).
