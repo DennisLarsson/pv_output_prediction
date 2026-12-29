@@ -11,7 +11,6 @@ flowchart LR
     D --> E["Prediction"]
     E --> F["Results"]
 ```
-
 1. **Data Preparation:** Simulate hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`).
 2. **Model Creation:** Create multiple regressor models (LinearSVR, SGDRegressor, Ridge, etc.) and ensemble models (VotingRegressor, StackingRegressor) using SciKit-Learn and SciKit-Optimize (`optimize_model.py`).
 3. **Model Optimization:** Use BayesSearchCV to find the best hyperparameters for each model and select the best estimator (`optimize_model.py`).
@@ -33,22 +32,23 @@ voting regressors and stacking regressors. The best model is then selected and s
 
 | Regressor models                                   | Negative MAE |
 |----------------------------------------------------|--------------|
-| LinearSVR                                          | -5.94        |
+| LinearSVR (LSVR)                                         | -5.94        |
 | SGDRegressor                                       | -6.42        |
 | Ridge                                              | -6.49        |
 | Lasso                                              | -6.28        |
 | ElasticNet                                         | -6.49        |
 | LinearRegression                                   | -6.50        |
 | DecisionTreeRegressor                              | -2.58        |
-| RandomForestRegressor                              | -1.95        |
-| ExtraTreesRegressor                                | -1.76        |
+| RandomForestRegressor (RFR)                              | -1.95        |
+| ExtraTreesRegressor (ETR)                               | -1.76        |
 | AdaBoostRegressor                                  | -8.11        |
-| GradientBoostingRegressor                          | -1.43        |
+| GradientBoostingRegressor (GBR)                         | -1.43        |
 | __Ensemble models__                                | ---          |
 | VotingRegressor (wo/ weights)                      | -3.96        |
 | VotingRegressor (with weights)                     | -2.10        |
-| StackingRegressor (SVM, GBR, ETR, Lasso, FE*: RFR) | -1.63        |
-| StackingRegresso (All optimized models, FE*: Ridge | -1.55        |
+| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -1.63        |
+| StackingRegressor (All optimized models; FE*: Ridge) | -1.55        |
+
 *FE = Final Estimator
 
 ### Input data
