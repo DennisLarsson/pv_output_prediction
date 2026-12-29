@@ -1,7 +1,29 @@
 # Photovoltaic output modeling and prediction using SciKit machine learning
-This is a Machine Learning project to train a model on PV output data and global irradiance in order to predict output 
-of solar panels in other data from other time series. The purpose of this project is to test and demonstrate my 
-knowledge of Machine learning. I would be happy for any input or corrections on my methodology (both ML and the coding). 
+## Summary
+This project aims to develop a machine learning model for predicting solar panel output using historical data and global irradiance. The model is trained using simulated PVGIS (Photovoltaic Geographical Information System) data and optimized with various regressors and ensemble methods from SciKit-Learn and SciKit-Optimize. The best model, GradientBoostingRegressor, is then used to predict PV output for future data.
+
+## Steps
+flowchart LR
+    A["Data Preparation"] --> B["Model Creation"]
+    B --> C["Model Optimization"]
+    C --> D["Model Evaluation"]
+    D --> E["Prediction"]
+    E --> F["Results"]
+
+1. **Data Preparation:** Simulate hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`).
+2. **Model Creation:** Create multiple regressor models (LinearSVR, SGDRegressor, Ridge, etc.) and ensemble models (VotingRegressor, StackingRegressor) using SciKit-Learn and SciKit-Optimize (`optimize_model.py`).
+3. **Model Optimization:** Use BayesSearchCV to find the best hyperparameters for each model and select the best estimator (`optimize_model.py`).
+4. **Model Evaluation:** Evaluate the optimized models and select the best model based on their MAE scores (`optimize_model.py`).
+5. **Prediction:** Use the trained model on the full data (2025) to predict PV output for future (2026) global irradiance data from SMHI, after data preparation of SMHI data (`predict_data.py` and `process_smhi.py`).
+6. **Results:** The predicted output is stored in the 'predictions' folder and can be used for the AI Solar Battery Arbitrage project.
+
+## Tools Used
+- `SciKit-Learn` for model training and evaluation
+- `SciKit-Optimize` for hyperparameter optimization
+- `Jupyter Notebook` for data analysis and visualization
+- `Python` for scripting and automation
+- `NumPy` for numerical computations
+- `Joblib` for saving and loading models
 
 ## Model optimization
 It optimizes several models from SciKit-Learn (see below) using SciKit-Optimize 'BayesSearchCV', including trying 
