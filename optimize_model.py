@@ -239,8 +239,9 @@ def print_ensemble_results(voting_scores, voting_weights_scores, stacking_scores
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
-    parser.add_argument('pvgis_filename')
-    parser.add_argument('-n','--bayes_n_iter', default=50)
+    parser.add_argument('-i', '--pvgis_filename')
+    parser.add_argument('-f', '--smhi_filename')
+    parser.add_argument('-n', '--bayes_n_iter', default=50)
     parser.add_argument('-o', '--output', default='fitted_best_model.joblib')
     parser.add_argument('-s', '--seed', default=None)
     parser.add_argument('-v', '--verbose', default=False, action='store_true')
@@ -249,6 +250,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     pvgis_filename = args.pvgis_filename
+    smhi_filename = args.smhi_filename
     bayes_n_iter = int(args.bayes_n_iter)
     output_file = args.output
     seed = (args.seed if args.seed is None else int(args.seed))
@@ -256,7 +258,11 @@ if __name__ == "__main__":
     threads = int(args.threads)
     results_file = args.results
 
-    X_train, X_test, y_train, y_test = process_pvgis(pvgis_filename)
+    _, _, y_train, _ = process_pvgis(pvgis_filename)
+    # only return y_train, i.e. the simulated PV output
+
+    from process_smhi import process_smhi
+    X_train, _ = process_smhi(smhi_filename)
 
     models = create_models(seed=seed)
     best_results = run_bayes_search(models, n_iter = bayes_n_iter, threads=threads, seed=seed)
