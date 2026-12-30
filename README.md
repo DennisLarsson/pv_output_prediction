@@ -46,38 +46,37 @@ be found in the folder 'data'.
 It optimizes several models from SciKit-Learn (see below) using SciKit-Optimize 'BayesSearchCV', including trying 
 voting regressors and stacking regressors. The best model is then selected and saved to be used for predictions.
 
+For the fitted model, the bayes search was run over 50 iterations. data was trained on simulate PV out put data from January 1st 2022 to December 31st 2023.
+
 | Regressor models                                   | Negative MAE |
-|----------------------------------------------------|--------------|
-| LinearSVR (LSVR)                                         | -5.94        |
-| SGDRegressor                                       | -6.42        |
-| Ridge                                              | -6.49        |
-| Lasso                                              | -6.28        |
-| ElasticNet                                         | -6.49        |
-| LinearRegression                                   | -6.50        |
-| DecisionTreeRegressor                              | -2.58        |
-| RandomForestRegressor (RFR)                              | -1.95        |
-| ExtraTreesRegressor (ETR)                               | -1.76        |
-| AdaBoostRegressor                                  | -8.11        |
-| GradientBoostingRegressor (GBR)                         | -1.43        |
+|----------------------------------------------------------|---------------|
+| LinearSVR (LSVR)                                         | -48.34        |
+| SGDRegressor                                       | -57.61     |
+| Ridge                                              | -58.32       |
+| Lasso                                              | -52.45       |
+| ElasticNet                                         | -58.31        |
+| LinearRegression                                   | -58.37       |
+| DecisionTreeRegressor                              | -34.34      |
+| RandomForestRegressor (RFR)                              | -33.88       |
+| ExtraTreesRegressor (ETR)                               | -34.07       |
+| AdaBoostRegressor                                  | -46.01        |
+| GradientBoostingRegressor (GBR)                         | -33.60        |
 | __Ensemble models__                                | ---          |
-| VotingRegressor (wo/ weights)                      | -3.96        |
-| VotingRegressor (with weights)                     | -2.10        |
-| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -1.63        |
-| StackingRegressor (All optimized models; FE*: Ridge) | -1.55        |
+| VotingRegressor (wo/ weights)                      | -44.76        |
+| VotingRegressor (with weights)                     | -41.99        |
+| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -34.32        |
+| StackingRegressor (All optimized models; FE*: Ridge) | -35.02       |
 
 *FE = Final Estimator
 
 ## Trained model
-The script saves the scores and models of the best estimator for each model in a file 'model_results.joblib'. The file 
-is too large to be included in this repo, but can be downloaded here: 
+The script saves the scores and models of the best estimator for each model in a file 'model_results.joblib'. The file is too large to be included in this repo, but can be downloaded here: 
 https://app.filen.io/#/d/15c92524-cab5-43c4-ab59-8a63c5388468%23zrDtf9kJoJIhzpAelUm3cCPKQhuRvi3g
 
-The best model, GradientBoostingRegressor, have a mean cross-validation score of -1.43 W (Watts) negative mean absolute 
-error (MAE). Given that the dataset has a range of values from 0 to 905.79 W, a mean of 118.32 W and a standard 
-deviation of 212.28, a mean absolute error of around 1.43 W is 1.21% of the mean value and thus fairly accurate.
+The best model, GradientBoostingRegressor, have a mean cross-validation score of -33.60 negative mean absolute error (MAE). Given that the dataset has a range of values from 0 to 905.79 W, a mean of 115.72 W and a standard deviation of 210.90, a mean absolute error of 33.60 W (Watts) is 29% of the mean value.
 
-The choice of negative MAE as a score was chosen because the global irradiance dataset is right skewed (Skewness: 1.84), 
-heavy-tailed (Kurtosis: 2.23) and has relatively many outliers (1.88% of samples), which MAE is more robust against.
+The choice of negative MAE as a score was chosen because the global irradiance dataset is right skewed (Skewness: 1.89), heavy-tailed (Kurtosis: 2.40) and has relatively many outliers (2.1% of samples), which MAE is more robust against. 
+
 See the outlier and errors analysis in the Jupyter Notebook in the folder 'data_analysis'.
 
 This model is fitted to the full dataset and output as a .joblib file to be used for predictions for the AI 
