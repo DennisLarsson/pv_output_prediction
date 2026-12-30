@@ -16,6 +16,4 @@ def process_pvgis (filepath):
     X = df[['G(i)', 'hour_sin', 'hour_cos', 'day_sin', 'day_cos']]
     y = df[['P']]
 
-    X_train, X_test = X.iloc[:8760], X.iloc[8760:]
-    y_train, y_test = y.iloc[:8760], y.iloc[8760:]
-    return X_train, X_test, y_train, y_test
+    return X, y
