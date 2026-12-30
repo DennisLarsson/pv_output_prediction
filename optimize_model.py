@@ -258,7 +258,7 @@ if __name__ == "__main__":
     threads = int(args.threads)
     results_file = args.results
 
-    _, _, y_train, _ = process_pvgis(pvgis_filename)
+    _, y_train = process_pvgis(pvgis_filename)
     # only return y_train, i.e. the simulated PV output
 
     from process_smhi import process_smhi
