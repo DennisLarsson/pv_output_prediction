@@ -1,3 +1,4 @@
+import sys
 from skopt import BayesSearchCV
 from skopt.space import Real, Integer, Categorical
 from sklearn.linear_model import LinearRegression, SGDRegressor, Ridge, Lasso, ElasticNet
@@ -13,6 +14,7 @@ import numpy as np
 import joblib
 import argparse
 from process_pvgis import process_pvgis
+from process_smhi import process_smhi
 
 def get_search_spaces():
     search_spaces = {
@@ -259,10 +261,11 @@ if __name__ == "__main__":
     results_file = args.results
 
     _, y_train = process_pvgis(pvgis_filename)
-    # only return y_train, i.e. the simulated PV output
-
-    from process_smhi import process_smhi
     X_train, _ = process_smhi(smhi_filename)
+
+    if len(y_train) != len(X_train):
+        print("Error: y_train and X_train are different lengths.")
+        sys.exit(1)
 
     models = create_models(seed=seed)
     best_results = run_bayes_search(models, n_iter = bayes_n_iter, threads=threads, seed=seed)
