@@ -11,7 +11,7 @@ flowchart LR
     D --> E["Prediction"]
     E --> F["Results"]
 ```
-1. **Data Preparation:** Simulate hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`).
+1. **Data Preparation:** Simulated hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`). Transpose SMHI STRÅNG GHI to Plane of Array (PoA) data.
 2. **Model Creation:** Create multiple regressor models (LinearSVR, SGDRegressor, Ridge, etc.) and ensemble models (VotingRegressor, StackingRegressor) using SciKit-Learn and SciKit-Optimize (`optimize_model.py`).
 3. **Model Optimization:** Use BayesSearchCV to find the best hyperparameters for each model and select the best estimator (`optimize_model.py`).
 4. **Model Evaluation:** Evaluate the optimized models and select the best model based on their MAE scores (`optimize_model.py`).
@@ -29,19 +29,15 @@ flowchart LR
 
 ## Input data
 ### Training and testing
-The input data for training is simulated hourly PVGIS data from https://re.jrc.ec.europa.eu/pvg_tools/en/#HR for 2022 
-to 2023 with coordinates from outside of Stockholm, Sweden. The setup was a 1kW peak crystalline silicon cells with 
-default 14% system loss and mounted with an slope of 42° and 0° azimuth.
+The input data for training is simulated hourly PVGIS data from https://re.jrc.ec.europa.eu/pvg_tools/en/#HR for 2022 with coordinates from outside of Stockholm, Sweden. The setup was a 1kW peak crystalline silicon cells with default 14% system loss and mounted with an slope of 42° and 0° azimuth.
 
-The data contains time and date of year, PV output and G(i) (global irradiance). The time and day of year is converted 
-to sine and cosine to better capture their cyclical nature.
+The data contains time and date of year, PV output and G(i) (global irradiance). The time and day of year is converted to sine and cosine to better capture their cyclical nature.
 
-The G(i) and sine and cosine time and day are used as training data and the PV output as used as labels.
+The solar radiation data is G(i) from SMHI (https://strang.smhi.se/extraction/index.php) is used as training data, along with sine and cosine time and day, and the PV output from PVGIS as used as labels.
 
 ### Predictions
 Predictions of PV output were made using global irradiance data from SMHI https://strang.smhi.se/extraction/index.php. 
-Data was collected from both January 1st 2025 to December 31st 2025 and from January 1st 2026 to May 31st 2026 and can 
-be found in the folder 'data'.
+Data was collected from both January 1st 2025 to December 31st 2025 and from January 1st 2026 to May 31st 2026 and can be found in the folder 'data'.
 
 ## Model optimization
 It optimizes several models from SciKit-Learn (see below) using SciKit-Optimize 'BayesSearchCV', including trying 
