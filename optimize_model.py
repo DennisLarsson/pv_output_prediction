@@ -260,8 +260,9 @@ if __name__ == "__main__":
     threads = int(args.threads)
     results_file = args.results
 
-    _, y_train = process_pvgis(pvgis_filename)
-    X_train, _ = process_smhi(smhi_filename)
+    _, _, y_train, _ = process_pvgis(pvgis_filename)
+    X_train, _ = process_smhi(filename = smhi_filename,
+                              lat = 59.246, lon = 18.035, alt = 57)
 
     if len(y_train) != len(X_train):
         print("Error: y_train and X_train are different lengths.")
