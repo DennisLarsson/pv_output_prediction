@@ -1,3 +1,4 @@
+import pvlib
 import pandas as pd
 import numpy as np
 
@@ -15,7 +16,36 @@ def fill_long_gaps(s, n_days=1):
         s = s.fillna(candidates)
     return s
 
-def process_smhi(filename):
+def transpose_plane(df, lat, lon, alt):
+    print("new version running; pvlib:", pvlib.__version__)
+
+    times = df.index.tz_localize('UTC')  # Strång values are instantaneous at full hour UTC
+
+    sp = pvlib.solarposition.get_solarposition(times, lat, lon, altitude=alt)
+    dni_extra = pvlib.irradiance.get_extra_radiation(times).to_numpy()
+
+    erbs = pvlib.irradiance.erbs(
+        df['G(i)'].to_numpy(),
+        sp['apparent_zenith'].to_numpy(),
+        times.dayofyear.to_numpy())
+    dni, dhi = erbs['dni'], erbs['dhi']
+
+    poa = pvlib.irradiance.get_total_irradiance(
+        surface_tilt=42,
+        surface_azimuth=180,  # pvlib convention: 180 = south; PVGIS azimuth 0 = south
+        solar_zenith=sp['apparent_zenith'].to_numpy(),
+        solar_azimuth=sp['azimuth'].to_numpy(),
+        dni=dni,
+        ghi=df['G(i)'],
+        dhi=dhi,
+        dni_extra=dni_extra,
+        albedo=0.25,
+        model='perez',  # Perez is what PVGIS uses internally
+    )
+    poa_global = poa['poa_global']
+    return poa_global
+
+def process_smhi(filename, lat, lon, alt):
     df = pd.read_csv(filename, sep=" ", names=("YY", "MM", "DD", "TT", "G(i)"))
 
     df['datetime'] = (
@@ -32,6 +62,8 @@ def process_smhi(filename):
     df["G(i)"] = df["G(i)"].replace(-999.0, np.nan)
     df["G(i)"] = fill_long_gaps(df["G(i)"], n_days=1)
 
+    df["PoA"] = transpose_plane(df, lat, lon, alt)
+
     df['day_of_year'] = df.index.dayofyear
     df['hour_of_day'] = df.index.hour
     df['hour_sin'] = np.sin(2 * np.pi * df['hour_of_day'] / 24)
@@ -39,6 +71,6 @@ def process_smhi(filename):
     df['day_sin'] = np.sin(2 * np.pi * df['day_of_year'] / 365)
     df['day_cos'] = np.cos(2 * np.pi * df['day_of_year'] / 365)
 
-    X = df[['G(i)', 'hour_sin', 'hour_cos', 'day_sin', 'day_cos']]
+    X = df[["PoA", 'hour_sin', 'hour_cos', 'day_sin', 'day_cos']]
 
     return X, time
