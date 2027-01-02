@@ -11,7 +11,7 @@ flowchart LR
     D --> E["Prediction"]
     E --> F["Results"]
 ```
-1. **Data Preparation:** Simulated hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`). Transpose SMHI STRÅNG GHI to Plane of Array (PoA) data.
+1. **Data Preparation:** Simulated hourly PVGIS data for 2022-2023, converting time and day of year into sine and cosine for cyclical features (`process_pvgis.py`). Transpose SMHI STRÅNG GHI to Plane of Array (PoA) data and calculate solar elevation and azimuth.
 2. **Model Creation:** Create multiple regressor models (LinearSVR, SGDRegressor, Ridge, etc.) and ensemble models (VotingRegressor, StackingRegressor) using SciKit-Learn and SciKit-Optimize (`optimize_model.py`).
 3. **Model Optimization:** Use BayesSearchCV to find the best hyperparameters for each model and select the best estimator (`optimize_model.py`).
 4. **Model Evaluation:** Evaluate the optimized models and select the best model based on their MAE scores (`optimize_model.py`).
@@ -24,7 +24,7 @@ flowchart LR
 - `Jupyter Notebook` for data analysis and visualization
 - `Python` for scripting and automation
 - `NumPy` and `Pandas` for numerical computations
-- `pvlib` for transposing GHI to PoA
+- `pvlib` for transposing GHI to PoA and calculating solar elevation and azimuth
 - `Joblib` for saving and loading models
 
 ## Input data
@@ -33,7 +33,7 @@ The input data for training is simulated hourly PVGIS data from https://re.jrc.e
 
 The data contains time and date of year, PV output and G(i) (global irradiance). The time and day of year is converted to sine and cosine to better capture their cyclical nature.
 
-The solar radiation data is G(i) from SMHI (https://strang.smhi.se/extraction/index.php), transposed to PoA, is used as training data, along with sine and cosine time and day, and the PV output from PVGIS as used as labels.
+The solar radiation data G(i) from SMHI (https://strang.smhi.se/extraction/index.php), transposed to PoA, is used as training data, along solar elevation and sin and cos of azimuth, and the PV output from PVGIS as used as labels.
 
 ### Predictions
 Predictions of PV output were made using global irradiance data from SMHI https://strang.smhi.se/extraction/index.php. 
@@ -47,22 +47,22 @@ For the fitted model, the bayes search was run over 50 iterations. data was trai
 
 | Regressor models                                   | Negative MAE |
 |----------------------------------------------------------|---------------|
-| LinearSVR (LSVR)                                         | -37.47        |
-| SGDRegressor                                       | -45.52     |
-| Ridge                                              | -46.12       |
-| Lasso                                              | -43.71       |
-| ElasticNet                                         | -46.10        |
-| LinearRegression                                   | -44.53       |
-| DecisionTreeRegressor                              | -34.60      |
-| RandomForestRegressor (RFR)                              | -34.67       |
-| ExtraTreesRegressor (ETR)                               | -34.94       |
-| AdaBoostRegressor                                  | -40.47        |
-| GradientBoostingRegressor (GBR)                         | -34.30        |
+| LinearSVR (LSVR)                                         | -37.46        |
+| SGDRegressor                                       | -44.29     |
+| Ridge                                              | -44.66       |
+| Lasso                                              | -43.54       |
+| ElasticNet                                         | -44.65        |
+| LinearRegression                                   | -43.45      |
+| DecisionTreeRegressor                              | -35.46      |
+| RandomForestRegressor (RFR)                              | -35.96       |
+| ExtraTreesRegressor (ETR)                               | -35.98       |
+| AdaBoostRegressor                                  | -40.49        |
+| GradientBoostingRegressor (GBR)                         | -35.56        |
 | __Ensemble models__                                | ---          |
-| VotingRegressor (wo/ weights)                      | -38.52        |
-| VotingRegressor (with weights)                     | -37.82        |
-| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -35.99        |
-| StackingRegressor (All optimized models; FE*: Ridge) | -36.33       |
+| VotingRegressor (wo/ weights)                      | -38.68        |
+| VotingRegressor (with weights)                     | -38.24        |
+| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -36.49        |
+| StackingRegressor (All optimized models; FE*: Ridge) | -37.71       |
 
 *FE = Final Estimator
 
