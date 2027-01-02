@@ -33,7 +33,7 @@ The input data for training is simulated hourly PVGIS data from https://re.jrc.e
 
 The data contains time and date of year, PV output and G(i) (global irradiance). The time and day of year is converted to sine and cosine to better capture their cyclical nature.
 
-The solar radiation data is G(i) from SMHI (https://strang.smhi.se/extraction/index.php) is used as training data, along with sine and cosine time and day, and the PV output from PVGIS as used as labels.
+The solar radiation data is G(i) from SMHI (https://strang.smhi.se/extraction/index.php), transposed to PoA, is used as training data, along with sine and cosine time and day, and the PV output from PVGIS as used as labels.
 
 ### Predictions
 Predictions of PV output were made using global irradiance data from SMHI https://strang.smhi.se/extraction/index.php. 
