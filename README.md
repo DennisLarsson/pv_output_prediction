@@ -24,6 +24,7 @@ flowchart LR
 - `Jupyter Notebook` for data analysis and visualization
 - `Python` for scripting and automation
 - `NumPy` for numerical computations
+- `pvlib` for transposing GHI to PoA
 - `Joblib` for saving and loading models
 
 ## Input data
@@ -50,22 +51,22 @@ For the fitted model, the bayes search was run over 50 iterations. data was trai
 
 | Regressor models                                   | Negative MAE |
 |----------------------------------------------------------|---------------|
-| LinearSVR (LSVR)                                         | -48.34        |
-| SGDRegressor                                       | -57.61     |
-| Ridge                                              | -58.32       |
-| Lasso                                              | -52.45       |
-| ElasticNet                                         | -58.31        |
-| LinearRegression                                   | -58.37       |
-| DecisionTreeRegressor                              | -34.34      |
-| RandomForestRegressor (RFR)                              | -33.88       |
-| ExtraTreesRegressor (ETR)                               | -34.07       |
-| AdaBoostRegressor                                  | -46.01        |
-| GradientBoostingRegressor (GBR)                         | -33.60        |
+| LinearSVR (LSVR)                                         | -37.47        |
+| SGDRegressor                                       | -45.52     |
+| Ridge                                              | -46.12       |
+| Lasso                                              | -43.71       |
+| ElasticNet                                         | -46.10        |
+| LinearRegression                                   | -44.53       |
+| DecisionTreeRegressor                              | -34.60      |
+| RandomForestRegressor (RFR)                              | -34.67       |
+| ExtraTreesRegressor (ETR)                               | -34.94       |
+| AdaBoostRegressor                                  | -40.47        |
+| GradientBoostingRegressor (GBR)                         | -34.30        |
 | __Ensemble models__                                | ---          |
-| VotingRegressor (wo/ weights)                      | -44.76        |
-| VotingRegressor (with weights)                     | -41.99        |
-| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -34.32        |
-| StackingRegressor (All optimized models; FE*: Ridge) | -35.02       |
+| VotingRegressor (wo/ weights)                      | -38.52        |
+| VotingRegressor (with weights)                     | -37.82        |
+| StackingRegressor (LSVR, GBR, ETR, Lasso; FE*: RFR) | -35.99        |
+| StackingRegressor (All optimized models; FE*: Ridge) | -36.33       |
 
 *FE = Final Estimator
 
