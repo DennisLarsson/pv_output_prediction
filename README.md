@@ -23,7 +23,7 @@ flowchart LR
 - `SciKit-Optimize` for hyperparameter optimization
 - `Jupyter Notebook` for data analysis and visualization
 - `Python` for scripting and automation
-- `NumPy` for numerical computations
+- `NumPy` and `Pandas` for numerical computations
 - `pvlib` for transposing GHI to PoA
 - `Joblib` for saving and loading models
 
